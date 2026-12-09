@@ -352,21 +352,49 @@ nav a {
   grid-template-columns:repeat(3,minmax(0,1fr));
 }
 .r-card {
+  display:flex;
+  flex-direction:column;
+  aspect-ratio:auto;
   background:#161616;
+  text-decoration:none;
+  min-width:0;
+  cursor:default;
+}
+a.r-card {
+  cursor:pointer;
 }
 .r-card img {
+  aspect-ratio:1;
+  height:auto;
   filter:none;
 }
 .r-info {
-  padding:25px 20px;
-  background:linear-gradient(transparent,#000000ed);
+  position:static;
+  flex:1;
+  padding:20px;
+  background:#161616;
+  overflow-wrap:anywhere;
+}
+.r-action {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:16px;
+  font:12px/1.5 'JetBrains Mono',monospace;
+  color:var(--white);
+}
+a.r-card:hover .r-action,a.r-card:focus-visible .r-action {
+  text-decoration:underline;
 }
 .r-info .artist {
   font-size:12px;
   letter-spacing:.02em;
 }
 .r-info .title {
-  font-size:11px;
+  display:block;
+  font-size:15px;
+  line-height:1.5;
 }
 .badge {
   background:var(--red);
@@ -577,10 +605,10 @@ body:has(dialog[open]) {
     margin-left:14px;
   }
   nav {
-    position:fixed;
-    top:73px;
+    position:absolute;
+    top:100%;
     right:0;
-    height:calc(100svh - 73px);
+    height:calc(100svh - 84px);
     width:min(420px,100%);
     background:#101010;
     display:none;
@@ -636,35 +664,46 @@ body:has(dialog[open]) {
 }
 @media(max-width:600px) {
   .hero {
-    height:850px;
-    min-height:740px;
-    max-height:1000px;
+    height:auto;
+    min-height:100svh;
+    max-height:none;
     padding:110px 5% 24px;
+    gap:24px;
   }
   .hero-location {
     display:none;
   }
+  .hero-topline {
+    gap:12px;
+  }
+  .hero-topline .eyebrow {
+    font-size:10px;
+    letter-spacing:0;
+  }
   .hero-copy {
-    padding:42px 0;
+    padding:16px 0;
   }
   .hero h1 {
-    font-size:clamp(44px,10.7vw,66px);
+    font-size:clamp(40px,10.7vw,66px);
     line-height:1.08;
   }
   .hero-label {
-    font-size:9px;
+    font-size:11px;
   }
   .hero-sub {
-    font-size:13px;
-    max-width:320px;
+    font-size:15px;
+    max-width:360px;
   }
   .hero-btns {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:10px;
   }
   .btn-primary,.btn-outline {
-    font-size:10px;
-    padding:15px 18px;
-    gap:20px;
+    font-size:12px;
+    padding:15px 12px;
+    gap:8px;
+    letter-spacing:0;
   }
   .hero-proof {
     gap:10px;
@@ -673,19 +712,20 @@ body:has(dialog[open]) {
     font-size:38px;
   }
   .hero-proof>span {
-    font-size:7px;
+    font-size:10px;
   }
   .hero-proof>span:last-child {
     display:none;
   }
   .hero-bottom {
-    align-items:flex-end;
-    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
   }
   .video-toggle {
-    font-size:9px;
-    min-width:96px;
-    padding:10px;
+    font-size:12px;
+    min-width:112px;
+    padding:12px;
   }
   .section {
     padding:60px 5%;
@@ -697,7 +737,7 @@ body:has(dialog[open]) {
     gap:25px;
   }
   .eyebrow {
-    font-size:8px;
+    font-size:11px;
     letter-spacing:.1em;
   }
   .impact-grid article {
@@ -707,16 +747,16 @@ body:has(dialog[open]) {
     font-size:58px;
   }
   .impact-grid h3 {
-    font-size:12px;
+    font-size:14px;
   }
   .impact-grid p {
-    font-size:10px;
+    font-size:12px;
   }
   .stat-index {
-    font-size:7px;
+    font-size:11px;
   }
   .source-note {
-    font-size:9px;
+    font-size:12px;
   }
   .muso-section {
     grid-template-columns:1fr;
@@ -731,20 +771,22 @@ body:has(dialog[open]) {
     font-size:90px;
   }
   .muso-rank>p:last-child {
-    font-size:10px;
+    font-size:12px;
   }
-  .latest-releases-grid {
+  .releases-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+    gap:12px;
+    background:none;
+    border:0;
   }
   .r-info {
     padding:20px 12px;
   }
   .r-info .artist {
-    font-size:11px;
+    font-size:12px;
   }
   .r-info .title {
-    font-size:9px;
+    font-size:14px;
   }
   .plaque-grid {
     gap:28px 14px;
@@ -753,20 +795,20 @@ body:has(dialog[open]) {
     padding:10px;
   }
   .plaque-info .eyebrow {
-    font-size:7px;
+    font-size:11px;
   }
   .plaque-info strong {
     font-size:42px;
   }
   .plaque-info h2 {
-    font-size:13px;
+    font-size:15px;
   }
   .plaque-info p {
-    font-size:10px;
+    font-size:12px;
     line-height:1.8;
   }
   .plaque-expand {
-    font-size:7px;
+    font-size:11px;
     padding:7px;
   }
   .page-hero {
@@ -776,7 +818,36 @@ body:has(dialog[open]) {
     font-size:clamp(33px,8.7vw,52px);
   }
   .page-hero>p:last-child {
+    font-size:15px;
+  }
+  .ep {
+    padding:20px 16px;
+    gap:12px;
+    align-items:flex-start;
+    cursor:default;
+  }
+  .ep-num {
+    color:var(--off);
+    line-height:1.5;
+  }
+  .ep-info .ep-meta {
     font-size:13px;
+  }
+  .ep-meta a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:8px 4px;
+  }
+  .artist-bio .abio-socials {
+    flex-wrap:wrap;
+  }
+  .artist-bio .abio-socials a {
+    font-size:12px;
+    min-height:44px;
+  }
+  .section-head {
+    flex-wrap:wrap;
   }
   .dialog-bar {
     padding:12px;
