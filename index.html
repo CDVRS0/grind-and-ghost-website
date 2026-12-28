@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="Images%20/GhostNGrind%20F2-11%20-%20Transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/video/welcome-poster.jpg">
+<link rel="preload" as="image" href="assets/video/label-poster.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Spectral:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -369,19 +369,24 @@ footer .f-logo span{color:var(--red);}
 <div class="grain" aria-hidden="true"></div>
 
 <header>
-  <a class="logo" href="/" onclick="go('home');return false;" aria-label="Grind and Ghost home">GRIND<span>AND</span>GHOST<span class="logo-dot">®</span></a>
+  <a class="logo" href="/" onclick="go('home');return false;" aria-label="Grind and Ghost home"><img src="/assets/images/label-mark.png" alt=""><strong>GRIND<i>&amp;</i>GHOST<sup>®</sup></strong></a>
   <button class="burger" id="burger" aria-controls="nav" aria-expanded="false">MENU <span aria-hidden="true">☰</span></button>
   <nav id="nav" aria-label="Main navigation">
-    <a href="/" onclick="go('home');return false;">Home</a>
     <a href="/artists" onclick="go('artists');return false;">Artists</a>
     <a href="/releases" onclick="go('releases');return false;">Releases</a>
-    <a href="/achievements" onclick="go('achievements');return false;">Achievements</a>
-    <a href="/about" onclick="go('about');return false;">About</a>
-    <a href="/podcast" onclick="go('podcast');return false;">Podcast</a>
-    <a href="/repeat" onclick="go('repeat');return false;">Repeat UK</a>
     <a href="/studios" onclick="go('studios');return false;">Studios</a>
     <a href="/events" onclick="go('events');return false;">Events</a>
-    <a href="/nopressure" onclick="go('nopressure');return false;">No Pressure</a>
+    <details class="more-links">
+      <summary>More</summary>
+      <div>
+        <a href="/" onclick="go('home');return false;">Home</a>
+        <a href="/achievements" onclick="go('achievements');return false;">Achievements</a>
+        <a href="/about" onclick="go('about');return false;">About</a>
+        <a href="/podcast" onclick="go('podcast');return false;">Podcast</a>
+        <a href="/repeat" onclick="go('repeat');return false;">Repeat UK</a>
+        <a href="/nopressure" onclick="go('nopressure');return false;">No Pressure</a>
+      </div>
+    </details>
     <a href="/contact" onclick="go('contact');return false;" class="nav-cta">Contact</a>
   </nav>
 </header>
@@ -392,20 +397,19 @@ footer .f-logo span{color:var(--red);}
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-video-wrap" aria-hidden="true">
-      <video id="heroVideo" class="hero-video-frame" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/video/welcome-poster.jpg" tabindex="-1">
+      <video id="heroVideo" class="hero-video-frame" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/video/label-poster.jpg" tabindex="-1">
         <source src="assets/video/welcome-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
         <source src="assets/video/welcome-desktop.mp4" type="video/mp4">
       </video>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="hero-topline"><span class="eyebrow"><i></i> INDEPENDENT BY NATURE</span><span class="hero-location">UK ROOTS. GLOBAL VISION.</span><button id="videoToggle" class="video-toggle" type="button" aria-label="Pause background video">Pause film</button></div>
+    <div class="hero-topline"><button id="videoToggle" class="video-toggle" type="button" aria-label="Pause background video">Pause film</button></div>
     <div class="hero-copy">
       <p class="eyebrow hero-label">GRIND AND GHOST RECORDS</p>
-      <h1 id="hero-title">MAKE MUSIC.<br>BUILD <span class="outline-text">CULTURE.</span></h1>
+      <h1 id="hero-title">MAKE MUSIC.<br>BUILD <em>Culture.</em></h1>
       <p class="hero-sub">An independent record label building artists, music and culture on their own terms.</p>
       <div class="hero-btns"><a class="btn-primary" href="/artists" onclick="go('artists');return false;">Meet the artists <span aria-hidden="true">↗</span></a><a class="btn-outline" href="/studios" onclick="go('studios');return false;">Book the studio <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="hero-bottom"><a href="/achievements" onclick="go('achievements');return false;" class="hero-proof"><strong>3.2M</strong><span>SPOTIFY STREAMS<br>HOLD ON · OFFICIAL BUDZ &amp; SK1TZ</span><span aria-hidden="true">↗</span></a></div>
   </section>
 
   <div class="marquee-wrap">
@@ -416,22 +420,8 @@ footer .f-logo span{color:var(--red);}
   </div>
 
 
-  <section class="section impact-section" aria-labelledby="impact-title">
-    <div class="section-head"><div><p class="eyebrow">THE SOUND. THE REACH. THE IMPACT.</p><h2 id="impact-title">Independent music.<br><span class="outline-text">Real milestones.</span></h2></div><a class="text-link" href="/achievements" onclick="go('achievements');return false;">Explore achievements ↗</a></div>
-    <div class="impact-grid">
-      <article><span class="stat-index">01 / SPOTIFY</span><strong>3.2<span>M</span></strong><h3>Hold On</h3><p>Official Budz &amp; SK1TZ</p></article>
-      <article><span class="stat-index">02 / ALL PLATFORMS</span><strong>600<span>K</span></strong><h3>All Night</h3><p>Mizzofficial</p></article>
-      <article><span class="stat-index">03 / ALL PLATFORMS</span><strong>300<span>K</span></strong><h3>If I Told You</h3><p>Mizzofficial &amp; Teejay</p></article>
-      <article class="impact-final"><span class="stat-index">04 / SPOTIFY</span><strong>3<span> × 100K</span></strong><h3>More moments that matter</h3><p>Red Flag · It’s Us · Silent Mode</p></article>
-    </div><p class="source-note">Recorded stream milestones from our plaques. Individual release figures, across the platforms shown; these are historical milestones, not live totals.</p>
-  </section>
-  <section class="section muso-section" aria-labelledby="muso-title">
-    <div class="muso-rank"><p class="eyebrow">RECOGNISED ON MUSO.AI</p><h2 id="muso-title">TOP <span>2%</span></h2><p>of Labels · Week of 15–22 October 2026</p></div>
-    <div class="muso-detail"><p class="muso-wordmark">Muso.AI <span>↗</span></p><h3>The credits behind the culture.</h3><p>Explore Grind And Ghost Records’ claimed label profile, music credits and creative connections.</p><div class="muso-numbers"><div><strong>118</strong><span>Label credits</span></div><div><strong>41</strong><span>Artists released with</span></div></div><a class="text-link" href="https://muso.ai/profile/941ac807-73e2-4c9c-a264-f2de06fcecdf" target="_blank" rel="noopener noreferrer">View our Muso.AI profile ↗</a><p class="source-note">Public profile checked 28 October 2026. Rankings and credits may change.</p></div>
-  </section>
-
   <!-- RELEASES PREVIEW -->
-  <div class="section reveal">
+  <div class="section label-latest">
     <div class="section-head">
       <h2>Latest Releases</h2>
       <a class="text-link" href="/releases" onclick="go('releases');return false;">View all releases ↗</a>
@@ -477,6 +467,20 @@ footer .f-logo span{color:var(--red);}
       </a>
     </div>
   </div>
+
+  <section class="section impact-section" aria-labelledby="impact-title">
+    <div class="section-head"><div><p class="eyebrow">THE SOUND. THE REACH. THE IMPACT.</p><h2 id="impact-title">Independent music.<br><span class="outline-text">Real milestones.</span></h2></div><a class="text-link" href="/achievements" onclick="go('achievements');return false;">Explore achievements ↗</a></div>
+    <div class="impact-grid">
+      <article><span class="stat-index">01 / SPOTIFY</span><strong>3.2<span>M</span></strong><h3>Hold On</h3><p>Official Budz &amp; SK1TZ</p></article>
+      <article><span class="stat-index">02 / ALL PLATFORMS</span><strong>600<span>K</span></strong><h3>All Night</h3><p>Mizzofficial</p></article>
+      <article><span class="stat-index">03 / ALL PLATFORMS</span><strong>300<span>K</span></strong><h3>If I Told You</h3><p>Mizzofficial &amp; Teejay</p></article>
+      <article class="impact-final"><span class="stat-index">04 / SPOTIFY</span><strong>3<span> × 100K</span></strong><h3>More moments that matter</h3><p>Red Flag · It’s Us · Silent Mode</p></article>
+    </div><p class="source-note">Recorded stream milestones from our plaques. Individual release figures, across the platforms shown; these are historical milestones, not live totals.</p>
+  </section>
+  <section class="section muso-section" aria-labelledby="muso-title">
+    <div class="muso-rank"><p class="eyebrow">RECOGNISED ON MUSO.AI</p><h2 id="muso-title">TOP <span>2%</span></h2><p>of Labels · Week of 15–22 October 2026</p></div>
+    <div class="muso-detail"><p class="muso-wordmark">Muso.AI <span>↗</span></p><h3>The credits behind the culture.</h3><p>Explore Grind And Ghost Records’ claimed label profile, music credits and creative connections.</p><div class="muso-numbers"><div><strong>118</strong><span>Label credits</span></div><div><strong>41</strong><span>Artists released with</span></div></div><a class="text-link" href="https://muso.ai/profile/941ac807-73e2-4c9c-a264-f2de06fcecdf" target="_blank" rel="noopener noreferrer">View our Muso.AI profile ↗</a><p class="source-note">Public profile checked 28 October 2026. Rankings and credits may change.</p></div>
+  </section>
 
   <!-- SERVICES -->
   <div class="section reveal" style="padding-top:0;">
@@ -1324,7 +1328,18 @@ footer .f-logo span{color:var(--red);}
   document.addEventListener('pointerdown',startHeroVideo,{passive:true});
   document.addEventListener('keydown',startHeroVideo);
 
+  const moreLinks = document.querySelector('.more-links');
+  document.addEventListener('click', event => {
+    if (!moreLinks.contains(event.target)) moreLinks.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && moreLinks.open) {
+      moreLinks.open = false;
+      moreLinks.querySelector('summary').focus();
+    }
+  });
   function go(id, push=true){
+    moreLinks.open = false;
     if(!pages.includes(id)) id='home';
     pages.forEach(p=>{
       const el = document.getElementById('page-'+p);
