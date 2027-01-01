@@ -43,8 +43,18 @@ for (const [,id,title,description] of entries) {
   if ([...html.matchAll(/<div id="page-[a-z]+" class="page active">/g)].length !== 1) fail('Invalid active route: '+id);
   writeFileSync(join(out,id==='home'?'index.html':id+'.html'),html);
 }
+// The calculator is its own native page, not a hidden SPA fragment.
+const standalone = [{ path:'/budget-finder', file:'budget-finder.html' }];
+for (const {path,file} of standalone) {
+  const html = readFileSync(join(root,file),'utf8');
+  if (!html.includes('<link rel="canonical" href="'+origin+path+'">')) fail('Invalid standalone canonical: '+path);
+  cpSync(join(root,file),join(out,file));
+}
+for (const file of ['label-mark.png','mic.webp']) {
+  if (!existsSync(join(out,'assets','budget-finder',file))) fail('Missing calculator asset: '+file);
+}
 const sitemap = readFileSync(join(out,'sitemap.xml'),'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const expected = entries.map(e=>origin+(e[1]==='home'?'/':'/'+e[1]));
+const expected = [...entries.map(e=>origin+(e[1]==='home'?'/':'/'+e[1])), ...standalone.map(e=>origin+e.path)];
 if(sitemapUrls.length!==expected.length || new Set(sitemapUrls).size!==expected.length || expected.some(url=>!sitemapUrls.includes(url))) fail('Update sitemap.xml to match pageSeo routes');
-console.log('Built '+entries.length+' indexable initial HTML pages at '+out);
+console.log('Built '+expected.length+' indexable HTML pages at '+out);
