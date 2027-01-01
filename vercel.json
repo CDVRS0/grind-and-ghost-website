@@ -25,6 +25,10 @@
       "destination": "/studios.html"
     },
     {
+      "source": "/budget-finder",
+      "destination": "/budget-finder.html"
+    },
+    {
       "source": "/events",
       "destination": "/events.html"
     },
