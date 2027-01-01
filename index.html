@@ -336,6 +336,30 @@ nav a:hover::after,nav a.active::after{width:100%;}
 .faq-a.open{max-height:300px;padding-bottom:18px;}
 
 /* ── GNG STUDIOS ── */
+/* Studio budget finder: keep pricing and enquiry logic on the shared tool. */
+#page-studios .studio-budget-finder {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+  max-width:960px;margin-top:32px;padding:24px clamp(18px,3vw,34px);
+  border:1px solid var(--line);border-left:3px solid var(--red);
+  background:var(--black2);
+}
+#page-studios .studio-budget-copy {flex:1 1 360px;min-width:0;}
+#page-studios .studio-budget-copy h2 {
+  font:400 clamp(1.6rem,3vw,2.3rem)/1.12 'Anton',sans-serif;
+  text-transform:uppercase;letter-spacing:.01em;margin-bottom:9px;
+}
+#page-studios .studio-budget-copy p {
+  font-size:1rem;line-height:1.55;max-width:560px;
+}
+#page-studios .budget-finder-link {
+  justify-content:center;font-size:.875rem;letter-spacing:.02em;min-height:48px;
+  text-align:center;flex:0 0 auto;
+}
+@media(max-width:600px) {
+  #page-studios .studio-budget-finder {gap:18px;margin-top:26px;}
+  #page-studios .budget-finder-link {flex:1 1 100%;width:100%;}
+}
+
 .studios-services{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);margin-bottom:56px;}
 .studios-services .studio-svc{flex:1 1 220px;}
 .studio-svc{background:var(--black2);padding:30px 24px;border-left:2px solid transparent;transition:.25s;}
@@ -1127,6 +1151,13 @@ footer .f-logo span{color:var(--red);}
   <div class="page-hero" style="background:linear-gradient(to right,var(--black) 60%,#1a0000);">
     <h1>GNG<br><span style="color:var(--red);">Studios</span></h1>
     <p>A production company offering people of any age and stage the chance to start and grow a music career — studio time, music videos, artist development, mentoring and guidance, built to help up-and-coming creatives find their foundation.</p>
+    <section class="studio-budget-finder" aria-labelledby="studio-budget-title">
+      <div class="studio-budget-copy">
+        <h2 id="studio-budget-title">Find your package</h2>
+        <p>Enter your budget to explore recording, mixing &amp; mastering, short-form content and music marketing options.</p>
+      </div>
+      <a class="btn-primary budget-finder-link" href="https://grind-and-ghost-studio.grindandghos-6214.chatgpt.site/">Open Budget Finder</a>
+    </section>
   </div>
   <div class="section">
     <div class="section-head"><h2>Services</h2></div>
