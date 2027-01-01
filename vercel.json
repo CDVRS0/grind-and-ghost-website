@@ -2,47 +2,43 @@
   "rewrites": [
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/about.html"
     },
     {
       "source": "/artists",
-      "destination": "/index.html"
+      "destination": "/artists.html"
     },
     {
       "source": "/releases",
-      "destination": "/index.html"
+      "destination": "/releases.html"
     },
     {
       "source": "/podcast",
-      "destination": "/index.html"
+      "destination": "/podcast.html"
     },
     {
       "source": "/repeat",
-      "destination": "/index.html"
+      "destination": "/repeat.html"
     },
     {
       "source": "/studios",
-      "destination": "/index.html"
+      "destination": "/studios.html"
     },
     {
       "source": "/events",
-      "destination": "/index.html"
+      "destination": "/events.html"
     },
     {
       "source": "/nopressure",
-      "destination": "/index.html"
+      "destination": "/nopressure.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/contact-us",
-      "destination": "/index.html"
+      "destination": "/contact.html"
     },
     {
       "source": "/achievements",
-      "destination": "/index.html"
+      "destination": "/achievements.html"
     }
   ],
   "headers": [
@@ -67,6 +63,15 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    }
+  ],
+  "buildCommand": "node scripts/build-seo.mjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
     }
   ]
 }
